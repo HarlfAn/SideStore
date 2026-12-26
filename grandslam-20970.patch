@@ -1,0 +1,26 @@
+diff --git a/Sources/DeveloperPortal/Authentication.swift b/Sources/DeveloperPortal/Authentication.swift
+index 0b8e0f2..3b4eed4 100644
+--- a/Sources/DeveloperPortal/Authentication.swift
++++ b/Sources/DeveloperPortal/Authentication.swift
+@@ -42,7 +42,9 @@ public extension DeveloperPortal {
+             "X-Apple-I-MD-RINFO": anisetteData.routingInfo,
+             "X-Apple-I-SRL-NO": anisetteData.serialNumber,
+             "X-Apple-I-Client-Time": anisetteData.clientTime,
+-            "X-Apple-I-TimeZone": anisetteData.timeZone
++            "X-Apple-I-TimeZone": anisetteData.timeZone,
++            "capp": "SideStore",
++            "cbid": "com.SideStore.SideStore"
+         ]
+ 
+         guard let srpClient = SRPClient(),
+@@ -319,7 +321,9 @@ public extension DeveloperPortal {
+ 
+         let headers: [String: String] = [
+             "Content-Type": "text/x-xml-plist",
+-            "X-MMe-Client-Info": anisetteData.clientInfo,
++            "X-MMe-Client-Info": anisetteData.clientInfo.replacingOccurrences(of: "<macOS;", with: "<Mac OS X;"),
++            "X-Apple-I-Client-Bundle-Id": "com.SideStore.SideStore",
++            "X-Apple-Client-App-Name": "SideStore",
+             "Accept": "*/*",
+             "User-Agent": h.grandSlam.userAgent,
+             "Connection": "close"
